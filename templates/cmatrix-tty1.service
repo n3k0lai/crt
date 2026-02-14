@@ -1,0 +1,26 @@
+[Unit]
+Description=CMatrix display on tty1
+After=systemd-user-sessions.service systemd-logind.service
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+
+[Service]
+Type=simple
+# -a: async scroll (variable speed)
+# -b: bold characters (better CRT visibility)
+# -s: screensaver mode (press any key to exit, then auto-restarts)
+# -C green: classic green color
+# Remove -s to prevent exit on keypress
+ExecStart=/usr/bin/cmatrix -abs -C green
+StandardInput=tty
+StandardOutput=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+Restart=always
+RestartSec=2
+User=nicho
+
+[Install]
+WantedBy=multi-user.target

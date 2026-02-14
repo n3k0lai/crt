@@ -1,0 +1,30 @@
+# --- BEGIN CRT-SCREEN CONFIG ---
+# CRT Screen: NTSC composite video configuration
+# Raspberry Pi Model B (original) -> Panasonic CT-10R10R
+
+# Force composite output (ignore HDMI even if plugged in)
+hdmi_ignore_hotplug=1
+enable_tvout=1
+
+# NTSC standard, 4:3 aspect ratio
+sdtv_mode=0
+sdtv_aspect=1
+
+# Disable firmware overscan compensation (no black borders)
+disable_overscan=1
+
+# Per-edge overscan tuning (adjust with overscan-tuner.sh)
+# Negative = push image outward (fill edges)
+# Positive = pull image inward (if edges cut off)
+overscan_left=0
+overscan_right=0
+overscan_top=0
+overscan_bottom=0
+
+# Framebuffer matches NTSC native resolution
+framebuffer_width=720
+framebuffer_height=480
+
+# Minimal GPU memory (console-only, no desktop)
+gpu_mem=16
+# --- END CRT-SCREEN CONFIG ---

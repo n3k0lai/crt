@@ -1,0 +1,7 @@
+# Console font configuration for CRT display
+# Terminus 8x16: 90 columns x 30 rows at 720x480 (NTSC)
+ACTIVE_CONSOLES="/dev/tty[1-6]"
+CHARMAP="UTF-8"
+CODESET="guess"
+FONTFACE="Terminus"
+FONTSIZE="8x16"
